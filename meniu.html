@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medžiotojų restoranas – meniu ir rezervacija, Vilnius</title>
+<meta name="description" content="Medžiotojų restoranas Jeruzalės g. 16, Vilniuje. Meniu, darbo laikas ir rezervacija telefonu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23E4472B'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='Arial' font-weight='900'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--ink:#101010;--mut:#5A5A5A;--line:#101010;--soft:#F2F0EC;--ac:#E4472B;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0E0E;--ink:#F3F1EC;--mut:#A8A6A0;--line:#F3F1EC;--soft:#1A1A1A;--ac:#FF6A4D;--on:#0E0E0E}}
+:root[data-theme="dark"]{--bg:#0E0E0E;--ink:#F3F1EC;--mut:#A8A6A0;--line:#F3F1EC;--soft:#1A1A1A;--ac:#FF6A4D;--on:#0E0E0E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif}
+a{color:inherit}
+:is(a,button):focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.layout{display:block}
+@media(min-width:900px){.layout{display:grid;grid-template-columns:400px 1fr;min-height:100vh}}
+aside{background:var(--ac);color:var(--on);padding:calc(28px + env(safe-area-inset-top,0px)) 28px 32px;display:flex;flex-direction:column;gap:22px}
+@media(min-width:900px){aside{position:sticky;top:0;height:100vh;justify-content:space-between}}
+.name{font:400 clamp(48px,13vw,92px)/.9 "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:0;word-break:break-word}
+.meta p{margin:0 0 10px;font-weight:500}
+.meta small{display:block;opacity:.75;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:2px solid currentColor;border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px;width:max-content}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+.btn{display:flex;align-items:center;justify-content:center;background:var(--on);color:var(--ac);font:400 20px "Archivo Black";text-decoration:none;padding:18px;text-transform:uppercase}
+.btn.o{background:transparent;color:var(--on);border:2px solid var(--on)}
+main{padding:0 24px 70px}
+@media(min-width:900px){main{padding:0 60px 80px}}
+.intro{padding:56px 0 40px;max-width:38em}
+.intro h1{font:400 clamp(30px,5vw,50px)/1.05 "Archivo Black";margin:0 0 18px;text-transform:uppercase}
+.intro p{color:var(--mut);margin:0}
+h2{font:400 15px "Archivo Black";letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:2px;background:var(--line)}
+.rail{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 24px;scroll-snap-type:x mandatory;margin-bottom:34px}
+.card{flex:0 0 min(78vw,300px);scroll-snap-align:start;background:var(--soft);padding:24px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.card i{font:400 54px/1 "Archivo Black";font-style:normal;color:var(--ac)}
+.card b{font:400 20px/1.15 "Archivo Black";text-transform:uppercase;display:block;margin-bottom:6px}
+.card span{color:var(--mut);font-size:15px}
+.cat{margin:46px 0 0}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:18px 0;border-bottom:2px solid var(--line);transition:padding .15s}
+.row:hover{padding-left:12px}
+.row b{font:400 clamp(20px,3vw,28px)/1.1 "Archivo Black";text-transform:uppercase}
+.row em{font:400 clamp(20px,3vw,28px) "Archivo Black";font-style:normal;color:var(--ac)}
+.row small{grid-column:1;color:var(--mut);font-size:15px}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+.hours{width:100%;max-width:440px;border-collapse:collapse}
+.hours td{padding:12px 0;border-bottom:2px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours tr.today{color:var(--ac);font-weight:700}
+.res{margin-top:60px;background:var(--ink);color:var(--bg);padding:34px}
+.res h3{font:400 clamp(28px,5vw,44px)/1 "Archivo Black";text-transform:uppercase;margin:0 0 12px}
+.res a.t{font:400 clamp(30px,6vw,52px) "Archivo Black";text-decoration:none;color:var(--ac)}
+footer{margin-top:40px;font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <h1 class="name">Medžio-<br>tojų<br>resto-<br>ranas</h1>
+  <div class="meta">
+    <span class="pill" id="st"><span class="dot"></span><span id="stt">Tikriname…</span></span>
+    <p style="margin-top:18px"><small>Adresas</small>Jeruzalės g. 16, Vilnius</p>
+    <p><small>Rezervacija</small>8 686 00009</p>
+  </div>
+  <div style="display:grid;gap:10px"><a class="btn" href="tel:+37068600009">Skambinti</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=Jeruzal%C4%97s+g.+16+Vilnius">Žemėlapis</a></div>
+</aside>
+
+<main>
+  <div class="intro"><h1>Žvėriena, grybai ir namų virtuvė</h1><p>Sotūs patiekalai be pertekliaus. Rezervuokite stalą telefonu, o meniu pažiūrėkite čia.</p></div>
+
+  <h2>Rekomenduojame</h2>
+  <div class="rail">
+    <div class="card"><i>01</i><div><b>Elniena</b><span>Su šermukšnių padažu ir bulvių koše</span></div></div>
+    <div class="card"><i>02</i><div><b>Grybų sriuba</b><span>Duonos puode, su grietine</span></div></div>
+    <div class="card"><i>03</i><div><b>Šernienos troškinys</b><span>Su baravykais, ilgai troškintas</span></div></div>
+    <div class="card"><i>04</i><div><b>Medaus pyragas</b><span>Namų gamybos desertas</span></div></div>
+  </div>
+
+  <h2>Meniu</h2>
+  <div id="menu"></div>
+  <p class="note">Pavyzdinis meniu. Tikrą meniu ir kainas įrašysime pagal Jūsų pateiktą informaciją.</p>
+
+  <div class="cat"><h2>Darbo laikas</h2>
+  <table class="hours"><tr data-d="1"><td>Pirmadienis</td><td>11–22</td></tr><tr data-d="2"><td>Antradienis</td><td>11–22</td></tr><tr data-d="3"><td>Trečiadienis</td><td>11–22</td></tr><tr data-d="4"><td>Ketvirtadienis</td><td>11–22</td></tr><tr data-d="5"><td>Penktadienis</td><td>11–22</td></tr><tr data-d="6"><td>Šeštadienis</td><td>12–23</td></tr><tr data-d="0"><td>Sekmadienis</td><td>12–23</td></tr></table>
+  <p class="note">Pavyzdinis darbo laikas, patikslinsime.</p></div>
+
+  <div class="res"><h3>Rezervuokite stalą</h3><a class="t" href="tel:+37068600009">8 686 00009</a></div>
+  <footer>© UAB „Medžiotojų restoranas“, Jeruzalės g. 16, Vilnius</footer>
+</main>
+</div>
+<script>
+var M=[["Užkandžiai",[["Grybų sriuba duonos puode","Miško grybai ir grietinė","6,50"],["Elnienos carpaccio","Su kadagių aliejumi","12,00"],["Marinuotos daržovės","Sezoninis rinkinys","5,50"]]],
+["Karšti patiekalai",[["Elniena su šermukšniais","Su bulvių koše","19,00"],["Šernienos troškinys","Su baravykais","17,00"],["Antienos krūtinėlė","Su obuoliais ir spanguolėmis","16,00"],["Cepelinai","Su grybų padažu","11,00"]]],
+["Desertai",[["Medaus pyragas","Namų gamybos","5,50"],["Uogų varškė","Su miško uogomis","5,00"]]]];
+var root=document.getElementById("menu");
+M.forEach(function(c,i){var h=document.createElement("h2");h.style.marginTop=i?"40px":"0";h.textContent=c[0];root.appendChild(h);
+ c[1].forEach(function(x){var d=document.createElement("div");d.className="row";d.innerHTML="<b></b><em></em><small></small>";d.querySelector("b").textContent=x[0];d.querySelector("em").textContent=x[2]+" €";d.querySelector("small").textContent=x[1];root.appendChild(d)})});
+(function(){var H={0:[12,23],1:[11,22],2:[11,22],3:[11,22],4:[11,22],5:[11,22],6:[12,23]};
+var n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,r=document.querySelector('tr[data-d="'+d+'"]');if(r)r.className="today";
+var w=H[d],t=document.getElementById("stt");t.textContent=(h>=w[0]&&h<w[1])?"Dabar atidaryta iki "+w[1]+":00":"Dabar uždaryta";})();
+</script>
+</body>
+</html>
